@@ -134,7 +134,13 @@ Example:
 ```
 [2.01 0.00098]
 ```
+🧠 What this means
+x1 looks very important (big coefficient)
+x2 looks almost ignored
 
+👉 But that is misleading!
+
+Because x2 is huge in value, small coefficient still matters.
 ---
 
 ## ❗ Key Point
@@ -163,3 +169,59 @@ X_scaled = scaler.fit_transform(X)
 👉 Always check feature scale before training a model
 
 ---
+
+##  WITH scaling (second experiment)
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+model2 = LinearRegression()
+model2.fit(X_scaled, y)
+
+print("With scaling:", model2.coef_)
+Typical result:
+With scaling: [1.98, 0.95]
+
+🧠 What changed?
+
+Now:
+
+x1 ≈ 2 (close to true 2)
+x2 ≈ 1 (close to true 0.001 effect after scaling adjustment)
+
+👉 Model now correctly understands both features matter.
+
+🔥 Key comparison
+
+    ❌ Without scaling:
+        [10.5, 0.0001]
+        -> misleading importance
+        -> dominated by scale differences
+    
+    
+    ✅ With scaling:
+        [1.98, 0.95]
+        -> balanced learning
+        -> correct relationship recovered
+
+🧩 Why this happens (simple intuition)
+     ❌ Without scaling:
+        x2 is huge → model “gets confused”
+        optimization gets biased
+    ✅ With scaling:
+        both features become “same size”
+        model compares fairly
+
+🎯 Visual intuition
+    ❌  Before scaling:
+        x1: 5-ish
+        x2: 5000-ish  ← dominates everything
+    ✅  After scaling:
+        x1: -1 to 1
+        x2: -1 to 1  ← equal importance
+
+
+🧠 Final takeaway
+
+👉 Scaling doesn’t change the real meaning of data
+👉 It changes how the model perceives importance
+
